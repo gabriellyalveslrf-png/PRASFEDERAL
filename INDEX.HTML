@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRAS FEDERAL | Paulo Rogério Alves de Souza - Palestras e Treinamentos</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Montserrat', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#040914',
+                            900: '#060D1A',
+                            800: '#0B192C',
+                            700: '#132744',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'radar-spin': 'spin 8s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Keyframes for Ultra-Rich Interactivity */
+        body {
+            background-color: #040914;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040914;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #F59E0B, #D97706);
+            border-radius: 999px;
+        }
+
+        /* Spotlight Cursor Follower */
+        #cursor-spotlight {
+            pointer-events: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 550px;
+            height: 550px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.11) 0%, rgba(11, 25, 44, 0.04) 45%, transparent 70%);
+            transform: translate(-50%, -50%);
+            z-index: 9998;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-panel {
+            background: rgba(11, 25, 44, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-gold {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(11, 25, 44, 0.8) 100%);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        /* Gold Metallic Text Gradient */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 45%, #D97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-45px);
+            transition: all 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(45px);
+            transition: all 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* 3D Tilt Card Effect */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease-out, box-shadow 0.3s ease;
+        }
+        .tilt-card:hover {
+            box-shadow: 0 25px 50px -12px rgba(245, 158, 11, 0.22);
+        }
+
+        /* Interactive Before/After Comparison Slider */
+        .comparison-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            user-select: none;
+            touch-action: pan-y;
+        }
+        .comparison-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 50%;
+            overflow: hidden;
+            z-index: 10;
+        }
+        .comparison-divider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: linear-gradient(180deg, #FBBF24, #F59E0B, #D97706);
+            z-index: 20;
+            cursor: ew-resize;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.85);
+        }
+        .comparison-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #060D1A;
+            border: 3px solid #F59E0B;
+            color: #FBBF24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.7);
+            transition: transform 0.2s ease;
+        }
+        .comparison-divider:hover .comparison-handle {
+            transform: translate(-50%, -50%) scale(1.12);
+        }
+
+        /* Animated Road Highway Lines */
+        @keyframes roadDash {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 80px; }
+        }
+        .road-stripe {
+            background-image: linear-gradient(to bottom, #F59E0B 50%, transparent 50%);
+            background-size: 4px 40px;
+            animation: roadDash 1.2s linear infinite;
+        }
+
+        /* Stage Spotlight Beam */
+        .stage-beam {
+            background: conic-gradient(from 165deg at 50% 0%, transparent 0deg, rgba(245, 158, 11, 0.16) 15deg, transparent 30deg);
+        }
+
+        /* Magnetic Button */
+        .magnetic-btn {
+            transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s ease;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- Cursor Spotlight Effect -->
+    <div id="cursor-spotlight" class="hidden md:block"></div>
+
+    <!-- Custom Toast / Notification Banner (Replaces alert()) -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-500 pointer-events-none">
+        <div class="glass-gold px-5 py-4 rounded-2xl shadow-2xl flex items-center gap-3 border border-gold-500/40 max-w-sm">
+            <div class="w-10 h-10 rounded-xl bg-gold-500/20 flex items-center justify-center text-gold-400 shrink-0">
+                <i class="fa-solid fa-shield-halved text-lg"></i>
+            </div>
+            <div>
+                <p id="toast-title" class="font-display font-bold text-sm text-white">Notificação</p>
+                <p id="toast-message" class="text-xs text-slate-300 mt-0.5">Ação realizada com sucesso.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 py-4 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto glass-panel rounded-2xl px-5 py-3 flex items-center justify-between border border-white/10 shadow-xl">
+            <!-- Brand Logo -->
+            <a href="#inicio" class="flex items-center gap-3 group">
+                <div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-display font-black text-xl shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-400 border-2 border-navy-900 rounded-full"></span>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-lg sm:text-xl tracking-wider text-white block leading-none">
+                        PRAS <span class="text-gold-400">FEDERAL</span>
+                    </span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold">
+                        Guarulhos • SP
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="#inicio" class="hover:text-gold-400 transition-colors">Início</a>
+                <a href="#antes-durante" class="hover:text-gold-400 transition-colors flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-gold-500 animate-ping"></span>
+                    Antes & Durante
+                </a>
+                <a href="#palco" class="hover:text-gold-400 transition-colors">No Palco</a>
+                <a href="#palestras" class="hover:text-gold-400 transition-colors">Palestras & Treinamentos</a>
+                <a href="#contato" class="hover:text-gold-400 transition-colors">Unidade Macedo</a>
+            </nav>
+
+            <!-- Status & CTA -->
+            <div class="flex items-center gap-3">
+                <div id="header-status-badge" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-navy-950/80 border border-white/10 text-xs font-medium">
+                    <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span id="status-text" class="text-slate-300">Verificando horário...</span>
+                </div>
+                <a href="#simulador" class="magnetic-btn px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-950 font-display font-bold text-xs sm:text-sm shadow-lg shadow-gold-500/25 flex items-center gap-2">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                    <span>Contratar Palestra</span>
+                </a>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Abrir Menu" class="lg:hidden p-2.5 rounded-xl bg-white/5 text-white hover:bg-white/10">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-2 max-w-7xl mx-auto glass-panel rounded-2xl p-4 border border-white/10 flex flex-col gap-3 text-sm font-medium">
+            <a href="#inicio" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 text-slate-200">Início</a>
+            <a href="#antes-durante" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 text-gold-400 font-semibold">Apresentação: Antes & Durante</a>
+            <a href="#palco" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 text-slate-200">Simulador No Palco</a>
+            <a href="#palestras" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 text-slate-200">Palestras & Treinamentos</a>
+            <a href="#contato" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 text-slate-200">Contato & Horários (Macedo)</a>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION IMPACTANTE COM CANVAS INTERATIVO -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden">
+        <!-- Interactive Highway Radar & Network Particle Canvas -->
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full z-0"></canvas>
+
+        <!-- Radial Vignette Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-navy-950/60 via-navy-950/40 to-navy-950 z-0 pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Headline & Credentials -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-gold text-xs sm:text-sm font-semibold text-gold-400 tracking-wide">
+                        <i class="fa-solid fa-star text-gold-400"></i>
+                        <span>DE 25 ANOS NA PRF AO PALCO CORPORATIVO EM GUARULHOS</span>
+                    </div>
+
+                    <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-white">
+                        Autoridade Forged na <span class="text-gold-gradient">Linha de Frente.</span><br>
+                        Impacto Real na Sua Empresa.
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Conheça <strong class="text-white">Paulo Rogério Alves de Souza</strong> — Policial Rodoviário Federal aposentado, ex-Chefe do Núcleo de Operações da PRF em Guarulhos e fundador da <strong class="text-gold-400">PRAS FEDERAL</strong>. Palestras de alto impacto e treinamentos gerenciais que transformam pressão em alta performance.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#antes-durante" class="magnetic-btn px-6 py-4 rounded-2xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-950 font-display font-extrabold text-sm sm:text-base shadow-xl shadow-gold-500/25 flex items-center gap-3">
+                            <span>Explorar Antes & Durante</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#palco" class="magnetic-btn px-6 py-4 rounded-2xl glass-panel hover:bg-white/10 text-white font-display font-bold text-sm sm:text-base border border-white/15 flex items-center gap-3">
+                            <i class="fa-solid fa-play text-gold-400"></i>
+                            <span>Ver Rogério no Palco</span>
+                        </a>
+                    </div>
+
+                    <!-- Animated Telemetry Counters -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
+                        <div>
+                            <div class="font-display font-black text-2xl sm:text-4xl text-gold-400 flex items-baseline">
+                                <span class="counter" data-target="25">0</span><span>+</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-400 font-medium mt-1">Anos de Carreira na PRF (1994–2019)</p>
+                        </div>
+                        <div>
+                            <div class="font-display font-black text-2xl sm:text-4xl text-white flex items-baseline">
+                                <span class="counter" data-target="2019">1994</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-400 font-medium mt-1">Fundação da PRAS FEDERAL</p>
+                        </div>
+                        <div>
+                            <div class="font-display font-black text-2xl sm:text-4xl text-gold-400 flex items-baseline">
+                                <span>100</span><span>%</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-400 font-medium mt-1">Vivência Real de Comando & Liderança</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Executive & Tactical Badge Card -->
+                <div class="lg:col-span-5">
+                    <div id="hero-card" class="tilt-card relative glass-panel rounded-3xl p-6 sm:p-8 border border-gold-500/30 shadow-2xl overflow-hidden">
+                        <!-- Animated Radar Ring Background -->
+                        <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full border border-gold-500/20 animate-radar-spin pointer-events-none flex items-center justify-center">
+                            <div class="w-44 h-44 rounded-full border border-dashed border-gold-400/30"></div>
+                        </div>
+
+                        <!-- Top Tactical Header -->
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-navy-950 border border-gold-500/40 flex items-center justify-center text-gold-400 text-xl">
+                                    <i class="fa-solid fa-id-badge"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-widest text-gold-400 font-bold block">Perfil do Palestrante</span>
+                                    <h2 class="font-display font-bold text-lg text-white">Paulo Rogério A. Souza</h2>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold border border-gold-500/30">
+                                PRAS • GRU
+                            </span>
+                        </div>
+
+                        <!-- Stylized Stage & Speaker Illustration (SVG + Dynamic Glow) -->
+                        <div class="relative rounded-2xl bg-gradient-to-b from-navy-800 to-navy-950 p-6 border border-white/10 mb-6 overflow-hidden">
+                            <div class="stage-beam absolute inset-0 pointer-events-none"></div>
+                            <div class="relative z-10 flex flex-col items-center text-center">
+                                <!-- Custom Emblem / Speaker Silhouette SVG -->
+                                <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-gold-600 via-gold-400 to-amber-200 p-1 shadow-lg shadow-gold-500/30 mb-4 animate-float">
+                                    <div class="w-full h-full rounded-full bg-navy-900 flex items-center justify-center relative overflow-hidden">
+                                        <i class="fa-solid fa-user-tie text-4xl text-gold-400"></i>
+                                        <div class="absolute bottom-1 right-2 w-6 h-6 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center text-xs shadow">
+                                            <i class="fa-solid fa-microphone"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="font-display font-bold text-white text-base">
+                                    "Liderar não é dar ordens; é ser o primeiro a manter a calma quando o cenário exige decisão."
+                                </p>
+                                <span class="text-xs text-gold-400 mt-2 font-semibold">— Paulo Rogério Alves de Souza</span>
+                            </div>
+                        </div>
+
+                        <!-- Key Career Milestones Pills -->
+                        <div class="space-y-3 text-xs sm:text-sm">
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
+                                <i class="fa-solid fa-road text-gold-400 w-5 text-center"></i>
+                                <span class="text-slate-200"><strong>1994:</strong> Ingresso na Polícia Rodoviária Federal (PRF)</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
+                                <i class="fa-solid fa-chess-king text-gold-400 w-5 text-center"></i>
+                                <span class="text-slate-200"><strong>Comando:</strong> Chefe do Núcleo de Operações (PRF Guarulhos)</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-gold-500/10 border border-gold-500/20">
+                                <i class="fa-solid fa-building-shield text-gold-400 w-5 text-center"></i>
+                                <span class="text-white"><strong>2019 – Hoje:</strong> Fundador da PRAS FEDERAL (Macedo, GRU)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SEÇÃO INTERATIVA: APRESENTAÇÃO ANTES & DURANTE -->
+    <section id="antes-durante" class="py-24 relative bg-navy-900/70 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-widest mb-3">
+                    Apresentação Interativa de Trajetória
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-white">
+                    A Jornada: <span class="text-gold-gradient">ANTES & DURANTE</span>
+                </h2>
+                <p class="text-slate-300 mt-4 text-sm sm:text-base">
+                    Arraste o comparador interativo abaixo ou alterne entre as fases para descobrir como 25 anos de operações críticas na PRF moldaram a metodologia exclusiva da <strong class="text-white">PRAS FEDERAL</strong>.
+                </p>
+
+                <!-- Quick Toggle Buttons for Accessibility & Mobile -->
+                <div class="inline-flex p-1.5 rounded-2xl bg-navy-950 border border-white/10 mt-6 gap-1">
+                    <button onclick="setComparisonPosition(92)" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold transition-all bg-blue-900/50 text-blue-200 hover:bg-blue-800/60 border border-blue-500/30">
+                        <i class="fa-solid fa-shield-halved mr-1.5"></i>Focar no ANTES (PRF)
+                    </button>
+                    <button onclick="setComparisonPosition(50)" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold transition-all bg-white/10 text-white hover:bg-white/20">
+                        50 / 50
+                    </button>
+                    <button onclick="setComparisonPosition(8)" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold transition-all bg-gold-500/20 text-gold-300 hover:bg-gold-500/30 border border-gold-500/40">
+                        <i class="fa-solid fa-microphone-lines mr-1.5"></i>Focar no DURANTE (PRAS)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Before / After Comparison Slider Card -->
+            <div class="reveal rounded-3xl border border-gold-500/30 shadow-2xl overflow-hidden bg-navy-950">
+                <div id="comparison-box" class="comparison-container min-h-[540px] sm:min-h-[480px]">
+                    
+                    <!-- LAYER 1 (BASE - RIGHT SIDE): DURANTE (PRAS FEDERAL - 2019 ATÉ HOJE) -->
+                    <div class="w-full h-full min-h-[540px] sm:min-h-[480px] bg-gradient-to-br from-navy-900 via-navy-800 to-amber-950/40 p-6 sm:p-12 flex flex-col justify-between relative">
+                        <div class="flex justify-end">
+                            <span class="px-4 py-1.5 rounded-full bg-gold-500 text-navy-950 font-display font-black text-xs uppercase tracking-wider shadow-lg">
+                                DURANTE • 2019 – PRESENTE (PRAS FEDERAL)
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center my-auto py-6">
+                            <div class="md:col-span-5 hidden md:flex flex-col items-center justify-center">
+                                <div class="w-36 h-36 rounded-3xl bg-gold-500/10 border-2 border-gold-500/40 flex flex-col items-center justify-center text-gold-400 shadow-2xl">
+                                    <i class="fa-solid fa-chalkboard-user text-5xl mb-2"></i>
+                                    <span class="font-display font-bold text-xs tracking-widest">NO PALCO</span>
+                                </div>
+                            </div>
+                            <div class="md:col-span-7 space-y-4 text-right md:text-left">
+                                <h3 class="font-display font-black text-2xl sm:text-4xl text-white">
+                                    Capacitação, Palestras & <span class="text-gold-400">Desenvolvimento Gerencial</span>
+                                </h3>
+                                <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                                    Desde novembro de 2019, no bairro <strong>Macedo em Guarulhos</strong>, Rogério lidera a <strong>PRAS FEDERAL</strong> — traduzindo a disciplina operacional das rodovias para auditórios, empresas e equipes corporativas.
+                                </p>
+                                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
+                                    <li class="flex items-center justify-end md:justify-start gap-2.5">
+                                        <i class="fa-solid fa-check-circle text-gold-400"></i>
+                                        <span>Palestras motivacionais e estratégicas de alto impacto</span>
+                                    </li>
+                                    <li class="flex items-center justify-end md:justify-start gap-2.5">
+                                        <i class="fa-solid fa-check-circle text-gold-400"></i>
+                                        <span>Treinamento de líderes para decisões rápidas sob pressão</span>
+                                    </li>
+                                    <li class="flex items-center justify-end md:justify-start gap-2.5">
+                                        <i class="fa-solid fa-check-circle text-gold-400"></i>
+                                        <span>Qualificação de colaboradores e cultura de segurança</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center text-xs text-gold-400/80 border-t border-white/10 pt-4">
+                            <span>CNPJ: 35.406.490/0001-05</span>
+                            <span class="font-bold">Bairro Macedo • Guarulhos/SP</span>
+                        </div>
+                    </div>
+
+                    <!-- LAYER 2 (OVERLAY - LEFT SIDE): ANTES (25 ANOS NA PRF - 1994 A 2019) -->
+                    <div id="comparison-overlay" class="comparison-overlay bg-gradient-to-br from-[#061124] via-[#0B2244] to-[#08162E] border-r-2 border-gold-500">
+                        <div id="comparison-overlay-inner" class="w-full h-full min-h-[540px] sm:min-h-[480px] p-6 sm:p-12 flex flex-col justify-between relative">
+                            <div class="flex justify-start">
+                                <span class="px-4 py-1.5 rounded-full bg-blue-600 text-white font-display font-black text-xs uppercase tracking-wider shadow-lg">
+                                    ANTES • 1994 – 2019 (25 ANOS DE PRF)
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center my-auto py-6">
+                                <div class="md:col-span-7 space-y-4">
+                                    <h3 class="font-display font-black text-2xl sm:text-4xl text-white">
+                                        Linha de Frente & <span class="text-blue-400">Comando Operacional</span>
+                                    </h3>
+                                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                                        Ingressou na <strong>Polícia Rodoviária Federal em 1994</strong>. Durante 25 anos, atuou nas delegacias de <strong>São José dos Campos e Guarulhos</strong>, chegando ao posto de <strong>Chefe do Núcleo de Operações</strong>.
+                                    </p>
+                                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
+                                        <li class="flex items-center gap-2.5">
+                                            <i class="fa-solid fa-shield text-blue-400"></i>
+                                            <span>Gestão de crises e operações críticas nas rodovias federais</span>
+                                        </li>
+                                        <li class="flex items-center gap-2.5">
+                                            <i class="fa-solid fa-shield text-blue-400"></i>
+                                            <span>Liderança de equipes táticas em Guarulhos (Via Dutra / Fernão Dias)</span>
+                                        </li>
+                                        <li class="flex items-center gap-2.5">
+                                            <i class="fa-solid fa-shield text-blue-400"></i>
+                                            <span>Disciplina, planejamento estratégico e proteção à vida</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="md:col-span-5 hidden md:flex flex-col items-center justify-center">
+                                    <div class="w-36 h-36 rounded-3xl bg-blue-500/10 border-2 border-blue-400/40 flex flex-col items-center justify-center text-blue-300 shadow-2xl">
+                                        <i class="fa-solid fa-car-on text-5xl mb-2"></i>
+                                        <span class="font-display font-bold text-xs tracking-widest">OPERAÇÕES PRF</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center text-xs text-blue-300/80 border-t border-white/10 pt-4">
+                                <span class="font-bold">Delegacias SJC & Guarulhos</span>
+                                <span>25 Anos de Serviço Público</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DRAGGABLE DIVIDER -->
+                    <div id="comparison-divider" class="comparison-divider">
+                        <div class="comparison-handle" title="Arraste para comparar Antes e Durante">
+                            <i class="fa-solid fa-arrows-left-right text-lg"></i>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Interactive Timeline Cards (1994 -> SJC/GRU -> Núcleo de Operações -> 2019 PRAS FEDERAL) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+                <div class="reveal glass-panel p-5 rounded-2xl border border-white/10 hover:border-gold-500/40 transition-all">
+                    <span class="text-xs font-display font-black text-blue-400">1994</span>
+                    <h4 class="font-display font-bold text-white text-base mt-1">Ingresso na PRF</h4>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                        Início da trajetória na Polícia Rodoviária Federal, forjando valores inegociáveis de ética, prontidão e compromisso.
+                    </p>
+                </div>
+                <div class="reveal glass-panel p-5 rounded-2xl border border-white/10 hover:border-gold-500/40 transition-all">
+                    <span class="text-xs font-display font-black text-blue-400">SJC & GUARULHOS</span>
+                    <h4 class="font-display font-bold text-white text-base mt-1">Atuação Estratégica</h4>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                        Experiência intensa nos corredores rodoviários mais movimentados do país, lidando diariamente com cenários de alta complexidade.
+                    </p>
+                </div>
+                <div class="reveal glass-panel p-5 rounded-2xl border border-white/10 hover:border-gold-500/40 transition-all">
+                    <span class="text-xs font-display font-black text-gold-400">COMANDO</span>
+                    <h4 class="font-display font-bold text-white text-base mt-1">Chefe do Núcleo de Operações</h4>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                        Coordenação operacional na Delegacia da PRF em Guarulhos, liderando equipes sob extrema pressão e responsabilidade.
+                    </p>
+                </div>
+                <div class="reveal glass-gold p-5 rounded-2xl border border-gold-500/40 transition-all">
+                    <span class="text-xs font-display font-black text-gold-400">NOVEMBRO 2019 – HOJE</span>
+                    <h4 class="font-display font-bold text-white text-base mt-1">Fundação da PRAS FEDERAL</h4>
+                    <p class="text-xs text-slate-200 mt-2 leading-relaxed">
+                        Sediada no bairro Macedo (Guarulhos), leva toda essa bagagem para palestras e treinamentos de desenvolvimento gerencial.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. EXPERIÊNCIA INTERATIVA: "ROGÉRIO NO PALCO / DURANTE A PALESTRA" -->
+    <section id="palco" class="py-24 relative overflow-hidden">
+        <!-- Ambient Stage Spotlights -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6 reveal">
+                <div>
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-wider mb-3">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                        Experiência Imersiva
+                    </span>
+                    <h2 class="font-display font-black text-3xl sm:text-5xl text-white">
+                        Rogério <span class="text-gold-gradient">No Palco</span>: Durante a Palestra
+                    </h2>
+                </div>
+                <p class="text-slate-300 text-sm sm:text-base max-w-xl">
+                    Clique nos atos abaixo para simular a dinâmica real de uma palestra de Paulo Rogério Alves de Souza na sua convenção ou treinamento empresarial.
+                </p>
+            </div>
+
+            <!-- Interactive Stage Simulator Interface -->
+            <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Left Selector: 3 Acts of a Lecture -->
+                <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+                    <button onclick="selectStageAct(0)" id="act-btn-0" class="stage-act-btn text-left p-5 rounded-2xl glass-gold border-2 border-gold-500 transition-all group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-gold-500 text-navy-950 font-display font-black text-xs">ATO 01 • MINUTOS 0–15</span>
+                            <i class="fa-solid fa-bolt text-gold-400 group-hover:scale-125 transition-transform"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white">Abertura de Impacto & Quebra de Padrão</h3>
+                        <p class="text-xs text-slate-300 mt-1">Relatos reais das rodovias que prendem a atenção da plateia nos primeiros 60 segundos.</p>
+                    </button>
+
+                    <button onclick="selectStageAct(1)" id="act-btn-1" class="stage-act-btn text-left p-5 rounded-2xl glass-panel border border-white/10 hover:border-gold-500/40 transition-all group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 font-display font-black text-xs">ATO 02 • MINUTOS 15–45</span>
+                            <i class="fa-solid fa-brain text-gold-400 group-hover:scale-125 transition-transform"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white">Dinâmica: Liderança sob Alta Pressão</h3>
+                        <p class="text-xs text-slate-400 mt-1">Como tomar decisões assertivas sem pânico, aplicando protocolos do Núcleo de Operações.</p>
+                    </button>
+
+                    <button onclick="selectStageAct(2)" id="act-btn-2" class="stage-act-btn text-left p-5 rounded-2xl glass-panel border border-white/10 hover:border-gold-500/40 transition-all group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 font-display font-black text-xs">ATO 03 • MINUTOS 45–60</span>
+                            <i class="fa-solid fa-bullseye text-gold-400 group-hover:scale-125 transition-transform"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white">Plano de Ação & Compromisso de Equipe</h3>
+                        <p class="text-xs text-slate-400 mt-1">Fechamento emocionante com ferramentas práticas de gestão para aplicar no dia seguinte.</p>
+                    </button>
+                </div>
+
+                <!-- Right Display: Virtual Auditorium Stage Screen -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl border border-gold-500/30 p-6 sm:p-10 relative overflow-hidden flex flex-col justify-between min-h-[380px]">
+                    <!-- Stage Spotlight Cone -->
+                    <div class="stage-beam absolute inset-0 pointer-events-none"></div>
+
+                    <!-- Top Live Stage Bar -->
+                    <div class="relative z-10 flex items-center justify-between border-b border-white/10 pb-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-3 h-3 rounded-full bg-gold-400 animate-pulse"></span>
+                            <span id="stage-tag" class="font-display font-bold text-xs uppercase tracking-widest text-gold-400">
+                                ATO 01 • ABERTURA DE IMPACTO
+                            </span>
+                        </div>
+                        <!-- Simulated Audio Equalizer Bars -->
+                        <div class="flex items-end gap-1 h-4" title="Palestra ao Vivo">
+                            <span class="w-1 bg-gold-400 rounded-full animate-bounce" style="height: 60%; animation-duration: 0.6s;"></span>
+                            <span class="w-1 bg-gold-500 rounded-full animate-bounce" style="height: 100%; animation-duration: 0.9s;"></span>
+                            <span class="w-1 bg-gold-400 rounded-full animate-bounce" style="height: 45%; animation-duration: 0.5s;"></span>
+                            <span class="w-1 bg-gold-500 rounded-full animate-bounce" style="height: 85%; animation-duration: 0.75s;"></span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Stage Content -->
+                    <div id="stage-content" class="relative z-10 my-6 space-y-5 transition-all duration-300">
+                        <h3 id="stage-title" class="font-display font-black text-2xl sm:text-3xl text-white leading-tight">
+                            "Na rodovia, um segundo de distração muda tudo. Na sua empresa, não é diferente."
+                        </h3>
+                        <p id="stage-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Rogério inicia a palestra conectando a realidade das operações de resgate e fiscalização na Via Dutra em Guarulhos com os desafios diários de metas, prazos e comunicação nas empresas. O engajamento da plateia é imediato.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <div class="p-3.5 rounded-xl bg-navy-950/80 border border-white/10">
+                                <span class="text-[11px] uppercase text-gold-400 font-bold block">Foco Principal</span>
+                                <span id="stage-focus" class="text-sm text-white font-semibold">Consciência Situacional e Prontidão</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-navy-950/80 border border-white/10">
+                                <span class="text-[11px] uppercase text-gold-400 font-bold block">Impacto na Equipe</span>
+                                <span id="stage-impact" class="text-sm text-white font-semibold">Fim da zona de conforto e foco total</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stage Footer Controls -->
+                    <div class="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
+                        <span class="text-xs text-slate-400">
+                            <i class="fa-solid fa-users text-gold-400 mr-1.5"></i>Adaptável para Convenções, SIPAT e Treinamentos In-Company
+                        </span>
+                        <a href="#simulador" class="text-xs font-display font-bold text-gold-400 hover:text-gold-300 flex items-center gap-1.5">
+                            <span>Solicitar este formato</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. TEMAS DE PALESTRAS & TREINAMENTOS (3D TILT CARDS + MODAL) -->
+    <section id="palestras" class="py-24 bg-navy-900/60 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-widest mb-3">
+                    Portfólio PRAS FEDERAL
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-white">
+                    Palestras & <span class="text-gold-gradient">Treinamentos Corporativos</span>
+                </h2>
+                <p class="text-slate-300 mt-4 text-sm sm:text-base">
+                    Conteúdos customizados para indústrias, transportadoras, empresas de logística, comércio e equipes de liderança em Guarulhos e todo o Brasil.
+                </p>
+            </div>
+
+            <!-- 4 Interactive Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                
+                <!-- Card 1 -->
+                <div class="reveal tilt-card glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-gold-500/50 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-500/20 to-gold-600/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mb-6">
+                            <i class="fa-solid fa-chess-knight"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Palestra Magna</span>
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white mt-1 mb-3">
+                            Liderança sob Alta Pressão
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Lições práticas extraídas da chefia do Núcleo de Operações da PRF em Guarulhos. Como manter a equipe coesa, delegar com clareza e liderar pelo exemplo em momentos críticos.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-slate-400"><i class="fa-regular fa-clock mr-1 text-gold-400"></i> 60 a 90 min</span>
+                        <button onclick="openTopicModal(0)" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-gold-500 hover:text-navy-950 text-gold-400 font-display font-bold text-xs transition-all">
+                            Ver Ementa Completa <i class="fa-solid fa-plus ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="reveal tilt-card glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-gold-500/50 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-500/20 to-gold-600/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mb-6">
+                            <i class="fa-solid fa-bolt-lightning"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Alta Performance</span>
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white mt-1 mb-3">
+                            Inteligência Emocional e Tomada de Decisão Rápida
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            O controle emocional como diferencial competitivo. Técnicas para neutralizar o estresse, analisar cenários de risco e agir com precisão cirúrgica no ambiente corporativo.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-slate-400"><i class="fa-regular fa-clock mr-1 text-gold-400"></i> 60 a 120 min</span>
+                        <button onclick="openTopicModal(1)" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-gold-500 hover:text-navy-950 text-gold-400 font-display font-bold text-xs transition-all">
+                            Ver Ementa Completa <i class="fa-solid fa-plus ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="reveal tilt-card glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-gold-500/50 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-500/20 to-gold-600/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mb-6">
+                            <i class="fa-solid fa-shield-heart"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-400">SIPAT & Operações</span>
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white mt-1 mb-3">
+                            Cultura de Segurança, Disciplina e Alta Performance
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Ideal para SIPAT, empresas de transporte, logística e indústria. Transforma procedimentos de segurança de "obrigação burocrática" em valor pessoal de preservação da vida.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-slate-400"><i class="fa-regular fa-clock mr-1 text-gold-400"></i> 60 a 90 min</span>
+                        <button onclick="openTopicModal(2)" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-gold-500 hover:text-navy-950 text-gold-400 font-display font-bold text-xs transition-all">
+                            Ver Ementa Completa <i class="fa-solid fa-plus ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="reveal tilt-card glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-gold-500/50 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-500/20 to-gold-600/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-2xl mb-6">
+                            <i class="fa-solid fa-people-group"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Workshop Gerencial</span>
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white mt-1 mb-3">
+                            Desenvolvimento Gerencial e Engajamento de Equipes
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Capacitação prática da PRAS FEDERAL para gestores, supervisores e coordenadores. Alinhamento de propósito, comunicação assertiva e fortalecimento do espírito de corpo.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-slate-400"><i class="fa-regular fa-clock mr-1 text-gold-400"></i> 2h a 8h (Workshop)</span>
+                        <button onclick="openTopicModal(3)" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-gold-500 hover:text-navy-950 text-gold-400 font-display font-bold text-xs transition-all">
+                            Ver Ementa Completa <i class="fa-solid fa-plus ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SIMULADOR DE BRIEFING / CONTRATAÇÃO & INFORMAÇÕES OFICIAIS PRAS FEDERAL -->
+    <section id="simulador" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Left: Interactive Briefing Builder -->
+                <div class="lg:col-span-7 reveal glass-panel rounded-3xl p-6 sm:p-10 border border-gold-500/30 shadow-2xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Orçamento Rápido</span>
+                    <h2 class="font-display font-black text-2xl sm:text-4xl text-white mt-1">
+                        Leve a <span class="text-gold-gradient">PRAS FEDERAL</span> para o seu Evento
+                    </h2>
+                    <p class="text-slate-300 text-sm mt-2 mb-6">
+                        Monte o briefing do seu evento abaixo e envie diretamente para o WhatsApp oficial da PRAS FEDERAL em Guarulhos.
+                    </p>
+
+                    <form id="briefing-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Seu Nome / Responsável</label>
+                                <input type="text" id="input-name" required placeholder="Ex: Carlos Mendes" class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-white/10 text-white text-sm focus:outline-none focus:border-gold-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Empresa / Organização</label>
+                                <input type="text" id="input-company" required placeholder="Ex: Transportadora Guarulhos" class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-white/10 text-white text-sm focus:outline-none focus:border-gold-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Tema Desejado</label>
+                                <select id="input-topic" class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-white/10 text-white text-sm focus:outline-none focus:border-gold-500 transition-colors">
+                                    <option value="Liderança sob Alta Pressão">Liderança sob Alta Pressão</option>
+                                    <option value="Inteligência Emocional e Decisão Rápida">Inteligência Emocional e Decisão Rápida</option>
+                                    <option value="Cultura de Segurança e Disciplina (SIPAT)">Cultura de Segurança e Disciplina (SIPAT)</option>
+                                    <option value="Desenvolvimento Gerencial e Equipes">Desenvolvimento Gerencial e Equipes</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Público Estimado</label>
+                                <select id="input-audience" class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-white/10 text-white text-sm focus:outline-none focus:border-gold-500 transition-colors">
+                                    <option value="Até 50 participantes (Líderes/Gestores)">Até 50 participantes (Líderes/Gestores)</option>
+                                    <option value="50 a 150 participantes">50 a 150 participantes</option>
+                                    <option value="150 a 500+ participantes (Convenção/SIPAT)">150 a 500+ participantes (Convenção/SIPAT)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-300 mb-2">Cidade / Objetivo do Treinamento</label>
+                            <textarea id="input-notes" rows="3" placeholder="Ex: Evento presencial em Guarulhos/SP no próximo mês com foco em engajamento da equipe operacional..." class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-white/10 text-white text-sm focus:outline-none focus:border-gold-500 transition-colors"></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <button type="submit" class="magnetic-btn flex-1 sm:flex-none px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-navy-950 font-display font-extrabold text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2.5">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Enviar Briefing via WhatsApp</span>
+                            </button>
+                            <button type="button" onclick="copyPhoneNumber()" class="px-5 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-display font-bold text-xs sm:text-sm flex items-center gap-2">
+                                <i class="fa-regular fa-copy text-gold-400"></i>
+                                <span>Copiar (11) 99615-8072</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right: Official Institutional Data & Dynamic Hours -->
+                <div id="contato" class="lg:col-span-5 space-y-6 reveal">
+                    <!-- Institutional Card -->
+                    <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Sede Oficial</span>
+                                <h3 class="font-display font-extrabold text-2xl text-white mt-0.5">PRAS FEDERAL</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 text-xl">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 text-sm">
+                            <div class="p-4 rounded-2xl bg-navy-950/70 border border-white/5">
+                                <span class="text-xs text-slate-400 block">Razão Social & CNPJ</span>
+                                <strong class="text-white block mt-0.5">Paulo Rogério Alves de Souza</strong>
+                                <span class="text-gold-400 font-mono text-xs">CNPJ: 35.406.490/0001-05</span>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-navy-950/70 border border-white/5">
+                                <span class="text-xs text-slate-400 block">Localização</span>
+                                <strong class="text-white block mt-0.5">Bairro Macedo — Guarulhos, SP</strong>
+                                <span class="text-slate-400 text-xs">Atendimento presencial e palestras em todo o Brasil</span>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-navy-950/70 border border-white/5">
+                                <span class="text-xs text-slate-400 block">Telefone / WhatsApp Oficial</span>
+                                <a href="https://wa.me/5511996158072" target="_blank" rel="noopener noreferrer" class="text-lg font-display font-extrabold text-emerald-400 hover:text-emerald-300 flex items-center gap-2 mt-0.5">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                    <span>(11) 99615-8072</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Business Hours Card -->
+                    <div class="glass-gold rounded-3xl p-6 sm:p-8 border border-gold-500/30">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                                <i class="fa-regular fa-clock text-gold-400"></i>
+                                <span>Horário de Atendimento</span>
+                            </h4>
+                            <span id="card-status-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                Aberto Agora
+                            </span>
+                        </div>
+
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
+                            <li id="day-mon-wed" class="flex justify-between p-2.5 rounded-xl bg-navy-950/60">
+                                <span>Segunda a Quarta-feira</span>
+                                <strong class="text-gold-400">08h00 às 18h00</strong>
+                            </li>
+                            <li id="day-thu" class="flex justify-between p-2.5 rounded-xl bg-navy-950/60">
+                                <span>Quinta-feira</span>
+                                <strong class="text-gold-400">08h30 às 18h00</strong>
+                            </li>
+                            <li id="day-fri" class="flex justify-between p-2.5 rounded-xl bg-navy-950/60">
+                                <span>Sexta-feira</span>
+                                <strong class="text-gold-400">08h30 às 17h00</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-950 border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gold-500 flex items-center justify-center text-navy-950 font-display font-black">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-white block">PRAS FEDERAL</span>
+                    <span class="text-xs text-slate-400">Paulo Rogério Alves de Souza • CNPJ 35.406.490/0001-05</span>
+                </div>
+            </div>
+            <p class="text-xs text-slate-400 text-center md:text-right">
+                Bairro Macedo, Guarulhos - SP • Capacitação Profissional, Palestras e Desenvolvimento Gerencial.<br>
+                © <span id="current-year">2026</span> PRAS FEDERAL. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- TOPIC DETAILS MODAL -->
+    <div id="topic-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md">
+        <div class="glass-panel max-w-xl w-full rounded-3xl p-6 sm:p-8 border border-gold-500/40 shadow-2xl relative animate-fadeIn">
+            <button onclick="closeTopicModal()" aria-label="Fechar Modal" class="absolute top-5 right-5 w-10 h-10 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <span id="modal-badge" class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold uppercase">Palestra</span>
+            <h3 id="modal-title" class="font-display font-black text-2xl text-white mt-3">Título da Palestra</h3>
+            <p id="modal-desc" class="text-slate-300 text-sm mt-3 leading-relaxed">Descrição detalhada.</p>
+            
+            <div class="mt-5 p-4 rounded-2xl bg-navy-950/80 border border-white/10">
+                <h4 class="font-display font-bold text-xs uppercase tracking-wider text-gold-400 mb-3">Tópicos Abordados no Palco:</h4>
+                <ul id="modal-bullets" class="space-y-2 text-xs sm:text-sm text-slate-200"></ul>
+            </div>
+
+            <div class="mt-6 flex justify-end gap-3">
+                <button onclick="closeTopicModal()" class="px-4 py-2.5 rounded-xl bg-white/5 text-slate-300 text-xs font-bold hover:bg-white/10">Fechar</button>
+                <button onclick="selectTopicAndScroll()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-display font-extrabold text-xs">
+                    Solicitar Orçamento deste Tema
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: ANIMATIONS, INTERACTIVE COMPARISON, CANVAS & BUSINESS LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            initHeroCanvas();
+            initCursorSpotlight();
+            initScrollReveal();
+            initCounters();
+            initTiltCards();
+            initMagneticButtons();
+            initComparisonSlider();
+            updateBusinessHoursStatus();
+        });
+
+        /* 1. TOAST NOTIFICATION SYSTEM (Safe replacement for alert) */
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 4000);
+        }
+
+        /* 2. MOBILE MENU TOGGLE */
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        /* 3. CURSOR SPOTLIGHT EFFECT */
+        function initCursorSpotlight() {
+            const spotlight = document.getElementById('cursor-spotlight');
+            if (!spotlight) return;
+            window.addEventListener('mousemove', (e) => {
+                spotlight.style.left = `${e.clientX}px`;
+                spotlight.style.top = `${e.clientY}px`;
+            });
+        }
+
+        /* 4. HERO CANVAS: INTERACTIVE HIGHWAY RADAR & TACTICAL NETWORK */
+        function initHeroCanvas() {
+            const canvas = document.getElementById('hero-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [];
+            let mouse = { x: null, y: null, radius: 160 };
+
+            function resize() {
+                width = canvas.width = canvas.offsetWidth;
+                height = canvas.height = canvas.offsetHeight;
+                createParticles();
+            }
+
+            function createParticles() {
+                particles = [];
+                const count = Math.min(Math.floor((width * height) / 14000), 85);
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.7,
+                        vy: (Math.random() - 0.5) * 0.7 - 0.25, // Subtle upward highway flow
+                        size: Math.random() * 2.2 + 1,
+                        isGold: Math.random() > 0.35
+                    });
+                }
+            }
+
+            window.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                mouse.x = e.clientX - rect.left;
+                mouse.y = e.clientY - rect.top;
+            });
+
+            window.addEventListener('mouseleave', () => {
+                mouse.x = null;
+                mouse.y = null;
+            });
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Draw subtle highway perspective grid lines
+                ctx.strokeStyle = 'rgba(245, 158, 11, 0.04)';
+                ctx.lineWidth = 1;
+                const gridSpacing = 90;
+                for (let x = 0; x < width; x += gridSpacing) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, height);
+                    ctx.stroke();
+                }
+
+                // Update and draw particles
+                for (let i = 0; i < particles.length; i++) {
+                    let p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0) p.x = width;
+                    if (p.x > width) p.x = 0;
+                    if (p.y < 0) p.y = height;
+                    if (p.y > height) p.y = 0;
+
+                    // Mouse repulsion/interaction
+                    if (mouse.x !== null && mouse.y !== null) {
+                        const dx = mouse.x - p.x;
+                        const dy = mouse.y - p.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < mouse.radius) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(245, 158, 11, ${0.35 * (1 - dist / mouse.radius)})`;
+                            ctx.lineWidth = 1.2;
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(mouse.x, mouse.y);
+                            ctx.stroke();
+                        }
+                    }
+
+                    // Connect nearby nodes
+                    for (let j = i + 1; j < particles.length; j++) {
+                        let p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 120) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = p.isGold
+                                ? `rgba(245, 158, 11, ${0.14 * (1 - dist / 120)})`
+                                : `rgba(59, 130, 246, ${0.14 * (1 - dist / 120)})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.stroke();
+                        }
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.isGold ? 'rgba(251, 191, 36, 0.75)' : 'rgba(96, 165, 250, 0.65)';
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            animate();
+        }
+
+        /* 5. INTERACTIVE BEFORE & AFTER COMPARISON SLIDER */
+        let setComparisonPosition;
+        function initComparisonSlider() {
+            const container = document.getElementById('comparison-box');
+            const overlay = document.getElementById('comparison-overlay');
+            const overlayInner = document.getElementById('comparison-overlay-inner');
+            const divider = document.getElementById('comparison-divider');
+            if (!container || !overlay || !divider) return;
+
+            let isDragging = false;
+
+            function syncInnerWidth() {
+                overlayInner.style.width = `${container.offsetWidth}px`;
+            }
+
+            setComparisonPosition = function(percentage) {
+                const clamped = Math.max(4, Math.min(96, percentage));
+                overlay.style.width = `${clamped}%`;
+                divider.style.left = `${clamped}%`;
+            };
+
+            function handleMove(clientX) {
+                const rect = container.getBoundingClientRect();
+                const x = clientX - rect.left;
+                const percent = (x / rect.width) * 100;
+                setComparisonPosition(percent);
+            }
+
+            divider.addEventListener('mousedown', () => isDragging = true);
+            window.addEventListener('mouseup', () => isDragging = false);
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                handleMove(e.clientX);
+            });
+
+            // Touch events for mobile
+            divider.addEventListener('touchstart', () => isDragging = true, { passive: true });
+            window.addEventListener('touchend', () => isDragging = false);
+            window.addEventListener('touchmove', (e) => {
+                if (!isDragging || !e.touches[0]) return;
+                handleMove(e.touches[0].clientX);
+            }, { passive: true });
+
+            // Click anywhere on container to jump smoothly
+            container.addEventListener('click', (e) => {
+                if (e.target.closest('button')) return;
+                handleMove(e.clientX);
+            });
+
+            window.addEventListener('resize', syncInnerWidth);
+            syncInnerWidth();
+            setComparisonPosition(50);
+        }
+
+        /* 6. INTERACTIVE STAGE ACTS ("NO PALCO / DURANTE A PALESTRA") */
+        const stageActs = [
+            {
+                tag: "ATO 01 • ABERTURA DE IMPACTO",
+                title: '"Na rodovia, um segundo de distração muda tudo. Na sua empresa, não é diferente."',
+                desc: "Rogério inicia a palestra conectando a realidade das operações de resgate e fiscalização na Via Dutra em Guarulhos com os desafios diários de metas, prazos e comunicação nas empresas. O engajamento da plateia é imediato.",
+                focus: "Consciência Situacional e Prontidão",
+                impact: "Fim da zona de conforto e foco total"
+            },
+            {
+                tag: "ATO 02 • DINÂMICA DE LIDERANÇA SOB PRESSÃO",
+                title: '"Quem comanda precisa ser o porto seguro da equipe quando o caos se instala."',
+                desc: "Usando casos reais vividos à frente do Núcleo de Operações da PRF, o palestrante conduz uma dinâmica interativa mostrando como líderes devem filtrar ruídos, delegar funções críticas e manter a serenidade sob pressão extrema.",
+                focus: "Tomada de Decisão e Controle Emocional",
+                impact: "Líderes preparados para crises reais"
+            },
+            {
+                tag: "ATO 03 • PLANO DE AÇÃO CORPORATIVO",
+                title: '"Disciplina não limita a liberdade; disciplina é o que garante que todos voltem bem para casa."',
+                desc: "No encerramento, Rogério entrega um roteiro prático de comportamento seguro, comprometimento mútuo e responsabilidade individual, conectando os valores da PRAS FEDERAL aos indicadores de resultado da empresa contratante.",
+                focus: "Cultura de Segurança e Alta Performance",
+                impact: "Engajamento duradouro pós-evento"
+            }
+        ];
+
+        function selectStageAct(index) {
+            const act = stageActs[index];
+            if (!act) return;
+
+            // Update button active styles
+            document.querySelectorAll('.stage-act-btn').forEach((btn, i) => {
+                if (i === index) {
+                    btn.classList.remove('glass-panel', 'border-white/10');
+                    btn.classList.add('glass-gold', 'border-2', 'border-gold-500');
+                } else {
+                    btn.classList.remove('glass-gold', 'border-2', 'border-gold-500');
+                    btn.classList.add('glass-panel', 'border', 'border-white/10');
+                }
+            });
+
+            // Animate content swap
+            const contentBox = document.getElementById('stage-content');
+            contentBox.style.opacity = '0';
+            contentBox.style.transform = 'translateY(10px)';
+
+            setTimeout(() => {
+                document.getElementById('stage-tag').textContent = act.tag;
+                document.getElementById('stage-title').textContent = act.title;
+                document.getElementById('stage-desc').textContent = act.desc;
+                document.getElementById('stage-focus').textContent = act.focus;
+                document.getElementById('stage-impact').textContent = act.impact;
+
+                contentBox.style.opacity = '1';
+                contentBox.style.transform = 'translateY(0)';
+            }, 200);
+        }
+
+        /* 7. LECTURE TOPICS MODAL */
+        const lectureTopics = [
+            {
+                badge: "Palestra Magna",
+                title: "Liderança sob Alta Pressão",
+                selectValue: "Liderança sob Alta Pressão",
+                desc: "Uma imersão na mentalidade de comando desenvolvida durante 25 anos na Polícia Rodoviária Federal e na chefia do Núcleo de Operações em Guarulhos.",
+                bullets: [
+                    "Postura do líder em momentos de crise e incerteza",
+                    "Comunicação clara e objetiva sob estresse operacional",
+                    "Como construir confiança e espírito de corpo na equipe",
+                    "Responsabilidade compartilhada e execução disciplinada"
+                ]
+            },
+            {
+                badge: "Alta Performance",
+                title: "Inteligência Emocional e Tomada de Decisão Rápida",
+                selectValue: "Inteligência Emocional e Decisão Rápida",
+                desc: "Como treinar a mente para avaliar riscos, controlar impulsos e decidir com assertividade quando o tempo é curto.",
+                bullets: [
+                    "Gestão do medo, ansiedade e pressão por resultados",
+                    "Leitura rápida de cenário (Consciência Situacional)",
+                    "Evitando falhas humanas por excesso de confiança ou fadiga",
+                    "Resiliência operacional diante de obstáculos inesperados"
+                ]
+            },
+            {
+                badge: "SIPAT & Operações",
+                title: "Cultura de Segurança, Disciplina e Alta Performance",
+                selectValue: "Cultura de Segurança e Disciplina (SIPAT)",
+                desc: "Desenvolvida especialmente para SIPATs, transportadoras, operadores logísticos e indústrias que buscam acidente zero e excelência.",
+                bullets: [
+                    "Percepção de risco no trânsito e no ambiente de trabalho",
+                    "O impacto das pequenas escolhas na preservação de vidas",
+                    "Disciplina operacional: por que seguir protocolos salva",
+                    "Engajamento emocional dos colaboradores com a segurança"
+                ]
+            },
+            {
+                badge: "Workshop Gerencial",
+                title: "Desenvolvimento Gerencial e Engajamento de Equipes",
+                selectValue: "Desenvolvimento Gerencial e Equipes",
+                desc: "Treinamento corporativo estruturado pela PRAS FEDERAL para capacitar gestores e supervisores na gestão de pessoas e processos.",
+                bullets: [
+                    "Planejamento tático e definição de metas alcançáveis",
+                    "Feedback construtivo e alinhamento de expectativas",
+                    "Solução de conflitos internos com imparcialidade",
+                    "Plano de ação prático para aplicação imediata na empresa"
+                ]
+            }
+        ];
+
+        let currentModalTopicIndex = 0;
+
+        function openTopicModal(index) {
+            currentModalTopicIndex = index;
+            const topic = lectureTopics[index];
+            document.getElementById('modal-badge').textContent = topic.badge;
+            document.getElementById('modal-title').textContent = topic.title;
+            document.getElementById('modal-desc').textContent = topic.desc;
+
+            const bulletsList = document.getElementById('modal-bullets');
+            bulletsList.innerHTML = topic.bullets.map(b => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-check text-gold-400 mt-1"></i>
+                    <span>${b}</span>
+                </li>
+            `).join('');
+
+            const modal = document.getElementById('topic-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTopicModal() {
+            const modal = document.getElementById('topic-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function selectTopicAndScroll() {
+            const topic = lectureTopics[currentModalTopicIndex];
+            const selectEl = document.getElementById('input-topic');
+            if (selectEl) selectEl.value = topic.selectValue;
+            closeTopicModal();
+            document.getElementById('simulador').scrollIntoView({ behavior: 'smooth' });
+            showToast('Tema Selecionado', `"${topic.title}" preenchido no formulário.`);
+        }
+
+        /* 8. SCROLL REVEAL, ANIMATED COUNTERS, 3D TILT & MAGNETIC BUTTONS */
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+        }
+
+        function initCounters() {
+            const counters = document.querySelectorAll('.counter');
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const el = entry.target;
+                    const target = parseInt(el.getAttribute('data-target'), 10);
+                    const start = parseInt(el.textContent, 10) || 0;
+                    const duration = 1800;
+                    const startTime = performance.now();
+
+                    function update(now) {
+                        const progress = Math.min((now - startTime) / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        el.textContent = Math.floor(start + (target - start) * eased);
+                        if (progress < 1) requestAnimationFrame(update);
+                        else el.textContent = target;
+                    }
+                    requestAnimationFrame(update);
+                    obs.unobserve(el);
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(c => observer.observe(c));
+        }
+
+        function initTiltCards() {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -5;
+                    const rotateY = ((x - centerX) / centerX) * 5;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                });
+            });
+        }
+
+        function initMagneticButtons() {
+            document.querySelectorAll('.magnetic-btn').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    btn.style.transform = `translate(${x * 0.15}px, ${y * 0.2}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translate(0px, 0px)';
+                });
+            });
+        }
+
+        /* 9. DYNAMIC BUSINESS HOURS CHECKER (Guarulhos / America/Sao_Paulo) */
+        function updateBusinessHoursStatus() {
+            const now = new Date();
+            // Convert to São Paulo timezone reliably
+            const spString = now.toLocaleString("en-US", { timeZone: "America/Sao_Paulo" });
+            const spDate = new Date(spString);
+            const day = spDate.getDay(); // 0 = Sun, 1 = Mon, ..., 5 = Fri, 6 = Sat
+            const minutesNow = spDate.getHours() * 60 + spDate.getMinutes();
+
+            let isOpen = false;
+            // Mon (1) to Wed (3): 08:00 (480) to 18:00 (1080)
+            if (day >= 1 && day <= 3) {
+                isOpen = minutesNow >= 480 && minutesNow < 1080;
+                document.getElementById('day-mon-wed')?.classList.add('border', 'border-gold-500/40');
+            }
+            // Thu (4): 08:30 (510) to 18:00 (1080)
+            else if (day === 4) {
+                isOpen = minutesNow >= 510 && minutesNow < 1080;
+                document.getElementById('day-thu')?.classList.add('border', 'border-gold-500/40');
+            }
+            // Fri (5): 08:30 (510) to 17:00 (1020)
+            else if (day === 5) {
+                isOpen = minutesNow >= 510 && minutesNow < 1020;
+                document.getElementById('day-fri')?.classList.add('border', 'border-gold-500/40');
+            }
+
+            const statusDot = document.getElementById('status-dot');
+            const statusText = document.getElementById('status-text');
+            const cardPill = document.getElementById('card-status-pill');
+
+            if (isOpen) {
+                statusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
+                statusText.textContent = 'Aberto Agora • GRU';
+                statusText.className = 'text-emerald-300 font-semibold';
+                cardPill.textContent = 'Aberto Agora';
+                cardPill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+            } else {
+                statusDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                statusText.textContent = 'Atendimento Seg–Sex';
+                statusText.className = 'text-slate-300';
+                cardPill.textContent = 'Fora do Expediente';
+                cardPill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+            }
+        }
+
+        /* 10. WHATSAPP BRIEFING SUBMISSION & CLIPBOARD COPY */
+        document.getElementById('briefing-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('input-name').value.trim();
+            const company = document.getElementById('input-company').value.trim();
+            const topic = document.getElementById('input-topic').value;
+            const audience = document.getElementById('input-audience').value;
+            const notes = document.getElementById('input-notes').value.trim();
+
+            const message = `Olá, Paulo Rogério! Vim pelo site da *PRAS FEDERAL*.\n\n` +
+                `*Solicitação de Orçamento / Palestra:*\n` +
+                `• *Nome:* ${name}\n` +
+                `• *Empresa:* ${company}\n` +
+                `• *Tema:* ${topic}\n` +
+                `• *Público Estimado:* ${audience}\n` +
+                (notes ? `• *Detalhes:* ${notes}\n` : '') +
+                `\nGostaria de verificar disponibilidade de agenda.`;
+
+            const whatsappUrl = `https://wa.me/5511996158072?text=${encodeURIComponent(message)}`;
+            showToast('Redirecionando para o WhatsApp', 'Abrindo conversa oficial com a PRAS FEDERAL...');
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        function copyPhoneNumber() {
+            const tempInput = document.createElement('input');
+            tempInput.value = '(11) 99615-8072';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Telefone Copiado!', 'O WhatsApp (11) 99615-8072 foi copiado para a área de transferência.');
+        }
+    </script>
+</body>
+</html>
